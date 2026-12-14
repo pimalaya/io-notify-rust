@@ -1,0 +1,31 @@
+[package]
+name = "io-notify-rust"
+description = "notify-rust host of the io-notify requests, for macOS and Windows"
+version = "0.1.0"
+authors = ["Clément DOUIN (soywod) <pimalaya.org@posteo.net>"]
+rust-version = "1.89"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+categories = ["os::macos-apis", "os::windows-apis", "gui"]
+keywords = ["pimalaya", "io-free", "notification", "host", "macos"]
+homepage = "https://pimalaya.org"
+documentation = "https://docs.rs/io-notify-rust/latest/io_notify_rust"
+repository = "https://github.com/pimalaya/io-notify-rust"
+
+[package.metadata.docs.rs]
+all-features = true
+default-target = "x86_64-apple-darwin"
+targets = ["x86_64-apple-darwin", "x86_64-pc-windows-msvc"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+io-free = { version = "0.1", default-features = false }
+io-notify = { version = "0.1", default-features = false }
+log = { version = "0.4", default-features = false }
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+notify-rust = { version = "4.19", default-features = false }
+
+[patch.crates-io]
+io-free = { git = "https://github.com/pimalaya/io-free", branch = "master" }
+io-notify = { git = "https://github.com/pimalaya/io-notify", branch = "master" }
